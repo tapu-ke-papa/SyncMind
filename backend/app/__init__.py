@@ -1,0 +1,1 @@
+"""SyncMind backend application package."""

@@ -3,10 +3,16 @@
 from app.services.ai_chat_service import (
     AIChatProvider,
     RemoteAIChatProvider,
+    analyze_project_ai_progress,
     build_project_ai_context,
+    detect_project_ai_gaps,
+    explain_project_github_changes,
+    generate_project_ai_tasks,
     get_ai_chat_provider,
     map_team_role_to_ai_role,
     send_project_ai_chat,
+    summarize_project_discussions,
+    sync_project_ai_context,
 )
 from app.services.ai_service import (
     check_ai_service_health,
@@ -15,7 +21,10 @@ from app.services.ai_service import (
 )
 from app.services.auth_service import authenticate_user, register_user
 from app.services.github_service import (
+    fetch_public_github_activity,
     fetch_public_repository,
+    get_project_github_activity,
+    get_project_github_activity_safe,
     get_project_github_info,
     parse_github_owner_repo,
 )
@@ -57,6 +66,12 @@ __all__ = [
     "get_ai_chat_provider",
     "map_team_role_to_ai_role",
     "send_project_ai_chat",
+    "sync_project_ai_context",
+    "summarize_project_discussions",
+    "generate_project_ai_tasks",
+    "analyze_project_ai_progress",
+    "explain_project_github_changes",
+    "detect_project_ai_gaps",
     "register_user",
     "authenticate_user",
     "create_team",
@@ -80,5 +95,8 @@ __all__ = [
     "delete_task",
     "parse_github_owner_repo",
     "fetch_public_repository",
+    "fetch_public_github_activity",
     "get_project_github_info",
+    "get_project_github_activity",
+    "get_project_github_activity_safe",
 ]

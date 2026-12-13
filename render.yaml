@@ -1,0 +1,51 @@
+services:
+  - type: web
+    name: teamski-backend
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.10
+      - key: APP_ENV
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: teamski-postgres
+          property: connectionString
+      - key: AI_SERVICE_URL
+        fromService:
+          name: teamski-ai
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: AI_SERVICE_TIMEOUT_SECONDS
+        value: "120"
+      - key: CORS_ORIGINS
+        sync: false
+
+  - type: web
+    name: teamski-ai
+    runtime: python
+    plan: free
+    rootDir: ai
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn teamski_ai.api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /ai/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.10
+      - key: TEAMSKI_LLM_PROVIDER
+        value: mock
+
+databases:
+  - name: teamski-postgres
+    plan: free
+    databaseName: syncmind_db
+    user: syncmind_user

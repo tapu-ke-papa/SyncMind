@@ -52,3 +52,23 @@ All project-scoped AI routes require authentication and project team membership:
 - `POST /projects/{project_id}/ai/progress` → project progress & blocker analysis
 - `POST /projects/{project_id}/ai/github/explain` → explain GitHub commits/PRs/diffs per team role
 - `POST /projects/{project_id}/ai/gaps` → detect missing requirements and integration gaps
+
+## Deploying a Hackathon Demo
+
+The deployment setup uses Vercel for the React frontend and a Render Blueprint for
+the FastAPI backend, AI service, and PostgreSQL database.
+
+1. In Vercel, import this repository and set **Root Directory** to `frontend`.
+   The build command and SPA route rewrites are configured in `frontend/vercel.json`.
+2. Deploy the frontend once to obtain its `*.vercel.app` URL.
+3. In Render, create a new Blueprint from this repository's `render.yaml`. When
+   prompted for `CORS_ORIGINS`, enter the Vercel origin (for example,
+   `https://your-team-project.vercel.app`).
+4. In Vercel, set `VITE_API_BASE_URL` to the public URL of the `teamski-backend`
+   Render service, then redeploy the frontend.
+5. The AI service uses the offline mock provider by default. To enable live
+   responses, configure an LLM provider and its API key in the Render dashboard.
+
+The Blueprint uses Render's free plans for a demo. Free web services can sleep
+when idle, and the free PostgreSQL database expires after 30 days; upgrade the
+database plan before relying on it for persistent project data.
